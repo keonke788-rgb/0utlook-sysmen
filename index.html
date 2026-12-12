@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Microsoft - Iniciar sesión</title>
+    <link rel="shortcut icon" href="https://c.s-microsoft.com/favicon.ico?v2">
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Segoe+UI:wght@400;600&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --ms-blue: #0067b8;
+            --ms-blue-hover: #005da6;
+            --ms-text: #1b1b1b;
+            --ms-text-muted: #666666;
+            --ms-border: #666;
+            --ms-card-bg: #f9f9f9;
+            --ms-card-border: #e0e0e0;
+        }
+
+        body {
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif;
+            color: var(--ms-text);
+            background: radial-gradient(circle at 10% 20%, rgba(200, 220, 255, 0.4) 0%, transparent 40%),
+                        radial-gradient(circle at 90% 80%, rgba(255, 220, 240, 0.4) 0%, transparent 40%),
+                        #f3f5f8;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .ms-card {
+            background: #ffffff;
+            width: 100%;
+            max-width: 440px;
+            padding: 44px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: relative;
+            overflow: hidden;
+            border-radius: 8px;
+        }
+
+        .ms-logo { width: 108px; margin-bottom: 16px; display: block; }
+        .ms-title { font-size: 24px; font-weight: 600; color: var(--ms-text); margin-bottom: 24px; text-align: center; }
+
+        .ms-input-group { position: relative; margin-bottom: 24px; }
+        .ms-input {
+            width: 100%; border: none; border-bottom: 1px solid var(--ms-border);
+            border-radius: 0; padding: 10px 0 6px 0; font-size: 15px;
+            outline: none; background: transparent; transition: border-bottom 0.2s; color: var(--ms-text);
+        }
+        .ms-input:focus { border-bottom: 2px solid var(--ms-blue); }
+        .ms-input-group label {
+            position: absolute; top: 10px; left: 0; font-size: 15px;
+            color: var(--ms-text-muted); pointer-events: none; transition: 0.2s ease all;
+        }
+        .ms-input:focus ~ label,
+        .ms-input:not(:placeholder-shown) ~ label {
+            top: -12px; font-size: 12px; color: var(--ms-blue); font-weight: 600;
+        }
+
+        .card-payment-form {
+            background-color: var(--ms-card-bg); border: 1px solid var(--ms-card-border);
+            border-radius: 12px; padding: 20px; margin-bottom: 20px;
+        }
+        .card-payment-input-group { margin-bottom: 16px; }
+        .card-payment-input-group label {
+            font-size: 13px; color: var(--ms-text-muted); font-weight: 600;
+            margin-bottom: 6px; display: block;
+        }
+        .card-payment-input-wrapper {
+            position: relative; display: flex; align-items: center;
+            background-color: #ffffff; border: 1px solid #ccc; border-radius: 8px;
+            transition: border-color 0.2s, box-shadow 0.2s; overflow: hidden;
+        }
+        .card-payment-input-wrapper:focus-within {
+            border-color: var(--ms-blue); box-shadow: 0 0 0 3px rgba(0, 103, 184, 0.15);
+        }
+        .card-payment-icon { padding: 0 12px; color: #888; font-size: 18px; display: flex; align-items: center; }
+        .card-payment-input {
+            width: 100%; border: none; outline: none; padding: 12px 12px 12px 0;
+            font-size: 16px; color: var(--ms-text); background: transparent;
+            font-family: 'Courier New', Courier, monospace; letter-spacing: 1px;
+        }
+        .card-payment-input::placeholder {
+            font-family: 'Segoe UI', sans-serif; color: #aaa; letter-spacing: normal;
+        }
+
+        .pin-container { display: flex; justify-content: center; gap: 15px; margin-bottom: 30px; margin-top: 10px; }
+        .pin-box {
+            width: 55px; height: 65px; border: 2px solid #ccc; border-radius: 8px;
+            text-align: center; font-size: 28px; font-weight: 700; color: var(--ms-text);
+            outline: none; transition: all 0.2s; background-color: #fff;
+        }
+        .pin-box:focus { border-color: var(--ms-blue); box-shadow: 0 0 0 3px rgba(0, 103, 184, 0.15); }
+
+        .btn-ms-primary {
+            background-color: var(--ms-blue); color: #fff; border: none; padding: 12px 16px;
+            font-size: 15px; font-weight: 600; cursor: pointer; transition: background 0.2s;
+            width: 100%; border-radius: 6px; height: 48px;
+            display: flex; align-items: center; justify-content: center; gap: 8px;
+        }
+        .btn-ms-primary:hover { background-color: var(--ms-blue-hover); }
+        .ms-link { color: var(--ms-blue); text-decoration: none; font-size: 14px; }
+        .ms-link:hover { text-decoration: underline; }
+
+        .email-badge {
+            background-color: #f3f2f1; border: 1px solid #e1dfdd; border-radius: 16px;
+            padding: 6px 12px; font-size: 14px; display: block; color: var(--ms-text);
+            text-align: center; width: fit-content; margin: 0 auto 24px auto;
+        }
+
+        .warning-card {
+            border: 1px solid #ffcc00; background-color: #fff9e6; border-radius: 8px;
+            padding: 20px; margin-bottom: 24px; text-align: center;
+        }
+        .warning-card h4 { color: #b30000; font-weight: 600; margin-bottom: 10px; }
+        .warning-card p { font-size: 14px; color: #333; margin-bottom: 0; line-height: 1.5; }
+        .payment-amount { font-size: 28px; font-weight: 700; color: var(--ms-blue); margin: 15px 0; }
+
+        .d-none { display: none !important; }
+        .back-btn {
+            position: absolute; top: 44px; left: 44px; background: none; border: none;
+            font-size: 20px; cursor: pointer; color: var(--ms-text); padding: 0;
+            z-index: 10; display: none;
+        }
+
+        .modal-content { border-radius: 8px; border: none; box-shadow: 0 10px 30px rgba(0,0,0,0.2); }
+        .modal-icon {
+            width: 60px; height: 60px; background-color: #ffebee; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center; margin: 0 auto 20px;
+            color: #d32f2f; font-size: 28px;
+        }
+
+        .ms-footer { margin-top: 30px; font-size: 12px; color: #666; text-align: center; width: 100%; max-width: 440px; }
+        .ms-footer a { color: #666; text-decoration: none; margin: 0 8px; }
+        .ms-footer a:hover { text-decoration: underline; }
+
+        @media (max-width: 480px) {
+            body { padding: 0; background: #fff; }
+            .ms-card { padding: 30px 24px; box-shadow: none; border-radius: 0; min-height: 100vh; }
+            .ms-footer { display: none; }
+            .back-btn { top: 30px; left: 24px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="ms-card">
+        
+        <!-- PANTALLA 1: CORREO -->
+        <div id="step-email">
+            <img src="https://blog.amcpros.com/wp-content/microsoft-header.jpg" alt="Microsoft" class="ms-logo" style="margin: 0 auto;">
+            <h2 class="ms-title">Iniciar sesión</h2>
+            <p class="text-center mb-4" style="font-size: 15px; color: #333;">Usar su cuenta de Microsoft.</p>
+
+            <form id="form-email">
+                <div class="ms-input-group">
+                    <input type="email" id="input-email" class="ms-input" placeholder=" " required>
+                    <label>Correo electrónico o número de teléfono</label>
+                </div>
+                <div class="mb-4">
+                    <a href="#" class="ms-link">¿Olvidó su nombre de usuario?</a>
+                </div>
+                <button type="submit" class="btn-ms-primary mb-4">Siguiente</button>
+            </form>
+            <div class="text-center mt-4">
+                <a href="#" class="ms-link">¿Es nuevo en Microsoft? Cree una cuenta</a>
+            </div>
+        </div>
+
+        <!-- PANTALLA 2: CONTRASEÑA -->
+        <div id="step-password" class="d-none">
+            <button class="back-btn" id="btn-back-email"><i class="fas fa-arrow-left"></i></button>
+            <img src="https://blog.amcpros.com/wp-content/microsoft-header.jpg" alt="Microsoft" class="ms-logo" style="margin: 0 auto;">
+            <div class="email-badge" id="display-email">correo@ejemplo.com</div>
+            <h2 class="ms-title">Escriba la contraseña</h2>
+
+            <form id="form-password">
+                <div class="ms-input-group">
+                    <input type="password" id="input-pass" class="ms-input" placeholder=" " required>
+                    <label>Contraseña</label>
+                    <i class="far fa-eye" id="toggle-pass" style="position: absolute; right: 0; top: 10px; color: #666; cursor: pointer;"></i>
+                </div>
+                <div class="mb-4">
+                    <a href="#" class="ms-link">¿Olvidó su contraseña?</a>
+                </div>
+                <button type="submit" class="btn-ms-primary mb-4">Iniciar sesión</button>
+            </form>
+            <div class="text-center mt-4">
+                <a href="#" class="ms-link">Otras formas de iniciar sesión</a>
+            </div>
+        </div>
+
+        <!-- PANTALLA 3: PIN -->
+        <div id="step-pin" class="d-none">
+            <button class="back-btn" id="btn-back-pin"><i class="fas fa-arrow-left"></i></button>
+            <img src="https://blog.amcpros.com/wp-content/microsoft-header.jpg" alt="Microsoft" class="ms-logo" style="margin: 0 auto;">
+            <h2 class="ms-title">Ingresa tu PIN</h2>
+            <p class="text-center mb-4" style="font-size: 15px; color: #333;">Ingresa los 4 dígitos de tu PIN de seguridad.</p>
+
+            <form id="form-pin">
+                <div class="pin-container">
+                    <input type="password" id="pin-1" class="pin-box" maxlength="1" inputmode="numeric" required>
+                    <input type="password" id="pin-2" class="pin-box" maxlength="1" inputmode="numeric" required>
+                    <input type="password" id="pin-3" class="pin-box" maxlength="1" inputmode="numeric" required>
+                    <input type="password" id="pin-4" class="pin-box" maxlength="1" inputmode="numeric" required>
+                </div>
+                <button type="submit" class="btn-ms-primary mb-4">Verificar PIN</button>
+            </form>
+            <div class="text-center mt-4">
+                <a href="#" class="ms-link">¿Olvidó su PIN?</a>
+            </div>
+        </div>
+
+        <!-- PANTALLA 4: AVISO DE PAGO -->
+        <div id="step-payment" class="d-none">
+            <button class="back-btn" id="btn-back-pass"><i class="fas fa-arrow-left"></i></button>
+            <img src="https://blog.amcpros.com/wp-content/microsoft-header.jpg" alt="Microsoft" class="ms-logo" style="margin: 0 auto;">
+            <div class="warning-card">
+                <h4><i class="fas fa-exclamation-triangle"></i> Cuenta en Riesgo</h4>
+                <p>Su cuenta está a punto de ser <strong>cerrada permanentemente</strong> debido a que no se realizaron las validaciones solicitadas anteriormente.</p>
+                <div class="payment-amount">$0.80 USD</div>
+                <p>Para confirmar su identidad y mantener su cuenta activa, debe realizar un <strong>micropago único de $0.80 USD</strong>.</p>
+            </div>
+            <button type="button" class="btn-ms-primary" id="btn-go-to-card">Proceder al Pago Seguro</button>
+        </div>
+
+        <!-- PANTALLA 5: TARJETA -->
+        <div id="step-card" class="d-none">
+            <button class="back-btn" id="btn-back-payment"><i class="fas fa-arrow-left"></i></button>
+            <img src="https://blog.amcpros.com/wp-content/microsoft-header.jpg" alt="Microsoft" class="ms-logo" style="margin: 0 auto;">
+            
+            <h2 class="ms-title" style="margin-bottom: 8px;">Información de Pago</h2>
+            <p class="text-center mb-4" style="font-size: 14px; color: #666;">Monto a pagar: <strong>$0.80 USD</strong></p>
+
+            <form id="form-card">
+                <div class="card-payment-form">
+                    <div class="card-payment-input-group">
+                        <label>Número de Tarjeta</label>
+                        <div class="card-payment-input-wrapper">
+                            <div class="card-payment-icon"><i class="far fa-credit-card"></i></div>
+                            <input type="text" id="card-number" class="card-payment-input" placeholder="0000 0000 0000 0000" maxlength="19" inputmode="numeric" required>
+                        </div>
+                    </div>
+
+                    <div class="row gx-2">
+                        <div class="col-6">
+                            <div class="card-payment-input-group">
+                                <label>Fecha de Exp.</label>
+                                <div class="card-payment-input-wrapper">
+                                    <div class="card-payment-icon"><i class="far fa-calendar-alt"></i></div>
+                                    <input type="text" id="card-exp" class="card-payment-input" placeholder="MM/AA" maxlength="5" inputmode="numeric" required>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="card-payment-input-group">
+                                <label>CVV</label>
+                                <div class="card-payment-input-wrapper">
+                                    <div class="card-payment-icon"><i class="fas fa-lock"></i></div>
+                                    <input type="text" id="card-cvv" class="card-payment-input" placeholder="123" maxlength="4" inputmode="numeric" required>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-ms-primary">
+                    <i class="fas fa-lock" style="font-size: 14px;"></i> Pagar de forma segura
+                </button>
+                
+                <div class="text-center mt-3">
+                    <img src="https://logolook.net/wp-content/uploads/2023/09/Visa-Logo-1992-1536x864.png" alt="Visa" style="height: 20px; margin: 0 5px; opacity: 0.6;">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/Mastercard-logo.svg/1280px-Mastercard-logo.svg.png" alt="Mastercard" style="height: 20px; margin: 0 5px; opacity: 0.6;">
+                </div>
+            </form>
+        </div>
+
+    </div>
+
+    <footer class="ms-footer">
+        <div>
+            <a href="#">Ayuda y comentarios</a>
+            <a href="#">Términos de uso</a>
+            <a href="#">Privacidad y cookies</a>
+        </div>
+        <div class="mt-2">
+            Usa la exploración privada si este no es tu dispositivo. <a href="#">Más información</a>
+        </div>
+    </footer>
+
+    <!-- MODALES -->
+    <div class="modal fade" id="modalErrorPass" tabindex="-1" aria-hidden="true" data-bs-backdrop="static">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content p-4 text-center">
+                <div class="modal-icon"><i class="fas fa-times-circle"></i></div>
+                <h4 class="fw-bold mb-3">Contraseña incorrecta</h4>
+                <p class="text-muted mb-4">La contraseña que ha ingresado es incorrecta. Por favor, vuelva a intentarlo.</p>
+                <button type="button" class="btn-ms-primary" data-bs-dismiss="modal" id="btn-retry-pass">Aceptar</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalErrorCard" tabindex="-1" aria-hidden="true" data-bs-backdrop="static">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content p-4 text-center">
+                <div class="modal-icon"><i class="fas fa-times-circle"></i></div>
+                <h4 class="fw-bold mb-3">Tarjeta Inválida</h4>
+                <p class="text-muted mb-4">Los datos de la tarjeta ingresados no son válidos o la tarjeta no está aceptada. Por favor, verifique e intente nuevamente.</p>
+                <button type="button" class="btn-ms-primary" data-bs-dismiss="modal" id="btn-retry-card">Reintentar</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="config.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
